@@ -1,0 +1,14 @@
+CSS:
+    - page-oferta.php (Dodać listę ofert) ✅
+    - index.php (Realizacje) ✅
+    - page-zaprojektuj-akwarium (Kalkulator akwarium)
+            - title padding-top
+            - volume
+    - archive.php (Archiwum realizacji)
+    - single.php (Strona pojedynczej realizacji)
+
+Features:
+    - Form (Impementacja formularza)
+    - Calculator data send (Dane z kalkulatora wysyłane do sprzedawcy)
+    - Landing page resources (Wypełnić puste karty)
+    - Actual info (Wypełnić strony danymi)

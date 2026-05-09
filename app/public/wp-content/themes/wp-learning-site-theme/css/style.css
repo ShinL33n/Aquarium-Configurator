@@ -1,0 +1,297 @@
+/*
+    Theme Name: WP Learning Site
+    Author: Admin
+    Version: 0.01
+*/
+
+.flow-grid {
+    display: grid;
+    grid-template-columns: 
+    /* [full-width-start] auto [breakout-start] minmax(0, 5rem) [content-start] min(90%, 60rem) [content-end] minmax(0, 5rem) [breakout-end] auto [full-width-end]; */
+    [full-width-start] 1fr [breakout-margin-start] minmax(0, 5rem) [breakout-start] minmax(0, 5rem) [content-start] min(90%, 60rem) 
+    [content-end] minmax(0, 5rem) [breakout-end] minmax(0, 5rem) [breakout-margin-end] 1fr [full-width-end];
+    grid-template-rows: max-content 1fr max-content;
+    /* min(5vw, 5rem) */
+}
+
+.flow-grid > * {
+    grid-column: content;
+}
+
+.flow-grid > .breakout {
+    grid-column: breakout;
+}
+
+.flow-grid > .full-width {
+    grid-column: full-width;
+}
+
+main {
+    grid-template-rows: none !important;
+    grid-auto-rows: max-content;
+}
+
+.container-flex-row {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.col {
+    flex: 1 1 0%;
+}
+
+.container-flex-column {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.row {
+    flex: 1 1 0%;
+    width: 100%;
+}
+
+.flex-center {
+    justify-content: center;
+}
+.flex-start {
+    justify-content: flex-start;
+}
+.flex-end {
+    justify-content: flex-end;
+}
+.flex-stretch {
+    justify-content: stretch;
+}
+
+.align-flex-center {
+    align-items: center;
+}
+.align-flex-start {
+    align-items: flex-start;
+}
+.align-flex-end {
+    align-items: flex-end;
+}
+.align-flex-stretch {
+    align-items: stretch;
+}
+
+.align-text-justify {
+    text-align: justify !important;
+}
+.align-text-left {
+    text-align: left !important;
+}
+.align-text-right {
+    text-align: right !important;
+}
+.align-text-center {
+    text-align: center !important;
+}
+
+.br {
+    display: block;
+}
+
+.img {
+    width: 100%;
+}
+
+.title {
+    text-transform: uppercase;
+    font-size: var(--title-font-size);
+    font-weight: var(--extra-bold-font-weight);
+}
+.subtitle {
+    text-transform: capitalize;
+    font-size: var(--breakout-body-font-size);
+    font-weight: var(--medium-font-weight);
+}
+.heading {
+    text-transform: capitalize;
+    font-size: var(--heading-font-size);
+    font-weight: var(--semi-bold-font-weight);
+    margin-bottom: var(--gap-xxs);  
+}
+.sub-heading {
+    text-transform: capitalize;
+    font-size: var(--sub-heading-font-size);
+    font-weight: var(--medium-font-weight);
+}
+.breakout-text {
+    text-transform: capitalize;
+    font-size: var(--breakout-body-font-size);
+    font-weight: var(--medium-font-weight);
+}
+.small {
+    font-size: var(--small-font-size);
+    font-weight: var(--light-font-weight);
+}
+.tiny {
+    font-size: var(--tiny-font-size);
+    font-weight: var(--extra-light-font-weight);
+}
+
+
+.btn {
+    position: relative;
+    display: inline-block;
+    text-transform: uppercase;
+    width: 14em;
+    text-align: center;
+    font-weight: var(--semi-bold-font-weight);
+    border-radius: 100em;
+    color: var(--text-white-color);
+    overflow: clip;
+    z-index: 0;
+
+    & > * {
+        display: inline-block;
+        padding: var(--gap-m) var(--gap-xl);
+    }
+}
+    .btn:hover {
+        font-weight: var(--extra-bold-font-weight);
+    }
+
+    .btn:hover::before {
+        content: '';
+        position: absolute;
+        top: -290%;
+        right: -50%;
+        width: 200%;
+        height: 700%;
+        animation: ease-in-out fill .45s;
+        background-color: var(--secondary-color);
+        transform: rotate(-30deg);
+        z-index: -1;
+    }
+
+    .btn:focus::after {
+        content: '';
+        position: absolute;
+        top: -290%;
+        left: 200%;
+        width: 200%;
+        height: 700%;
+        animation: ease-in-out clean .55s;
+        background-color: var(--secondary-color);
+        transform: rotate(-30deg);
+        z-index: -1;
+    }
+    .btn:focus::before {
+        background-color: transparent;
+    }
+
+.btn-main {
+    background-color: var(--accent-color);
+}
+
+.btn-secondary {
+    outline: 3px solid var(--accent-color);
+    outline-offset: -3px;
+}
+
+.section-line {
+    border-bottom: 2px solid var(--accent-color);
+}
+
+.bg-primary {
+    background-color: var(--primary-color);
+}
+.bg-secondary {
+    background-color: var(--secondary-color);
+}
+.bg-accent {
+    background-color: var(--accent-color);
+}
+
+.color-primary {
+    color: var(--primary-color);
+}
+.color-secondary {
+    color: var(--secondary-color);
+}
+.color-accent {
+    color: var(--accent-color);
+}
+.color-white{
+    color: var(--text-white-color);
+}
+.color-black {
+    color: var(--text-color);
+}
+.color-text-secondary {
+    color: var(--text-color__75);
+}
+.color-text-white-secondary {
+    color: var(--text-white-color__75);
+}
+
+
+.text-gradient__s-a {
+    background: var(--secondary-accent-gradient);
+    color: transparent;
+    background-clip: text;
+}
+.text-gradient__s-p {
+    background: var(--secondary-primary-gradient);
+    color: transparent;
+    background-clip: text;
+}
+.text-gradient__w-s {
+    background: var(--white-secondary-gradient);
+    color: transparent;
+    background-clip: text;
+}
+
+
+@keyframes fill {
+    from {
+        right: 100%;
+    }
+    to {
+        right: -50%;
+    }
+}
+
+@keyframes clean {
+    from {
+        left: -50%;
+    }
+    to {
+        left: 200%;
+    }
+}
+
+@media (max-width: 620px) {
+    .small-screen{
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* @keyframes shove-in-right {
+    from {
+        right: -62%;
+    }
+    to {
+        right: inset;
+    }
+}
+
+@keyframes shove-in-left {
+    from {
+        left: -300px;
+    }
+    to {
+        left: 0;
+    }
+} */

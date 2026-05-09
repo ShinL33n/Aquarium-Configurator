@@ -1,0 +1,105 @@
+.post-card {
+    flex-wrap: nowrap;
+    margin: var(--gap-xl) 0;
+
+    & + .post-card {
+        padding-top: var(--gap-xl);
+        border-top: 2px solid var(--primary-color);
+    }
+
+    & .post-card__img {
+        flex: 1 1 50%;
+        flex-wrap: nowrap;
+        
+        & img {
+            width: 60%;
+            position: relative;
+            border-radius: var(--gap-s);
+        }
+    }
+
+    & .post-card__content {
+        flex: 1 1 40%;
+
+        & .post-meta-info p {
+            margin-bottom: var(--gap-s);
+        }
+
+        & .post-description {
+            margin-bottom: var(--gap-s);
+        }
+
+        & .post-img-nav{
+            margin-top: auto;
+
+            & .arrow-left, .arrow-right {
+                height: 1.2em;
+                aspect-ratio: 1 / 1;
+                text-align: center;
+                font-size: var(--sub-heading-font-size);
+                border-radius: var(--gap-xxs);
+                transition: scale 0.1s ease-in;
+                cursor: pointer;
+
+                &:hover {
+                    scale: 110%;
+                }
+            }
+        }
+    }    
+}
+
+@media (max-width: 720px) {
+    .post-card {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .post-card {
+        flex-wrap: wrap;
+
+        & .post-card__img {
+            flex: 1 1 100%;
+            position: relative;
+
+            &::before, &::after {
+                position: absolute;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                top: 0;
+                height: 100%;
+                width: 8%;
+                font-size: var(--title-font-size);
+                color: var(--text-white-color);
+                background-color: #00000007;
+                cursor: default;
+            }
+
+            &::before {
+                content: "<";
+                left: 0;
+                border-radius: var(--space-s) 0 0 var(--space-s);
+                z-index: 9;
+            }
+
+            &::after {
+                content: '>';
+                right: 0;
+                border-radius: 0 var(--space-s) var(--space-s) 0;
+            }
+        }
+
+        & .post-card__content {
+            & .post-img-nav{
+                display: none;
+            }
+        }
+    }
+}
+
+@keyframes shine {
+    from {left:0}
+    to {left: 100%}
+}

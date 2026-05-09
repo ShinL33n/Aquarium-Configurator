@@ -1,0 +1,448 @@
+.calculator-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: 1fr auto auto;
+    align-items: stretch;
+    justify-items: center;
+    grid-template-areas: 
+    'inputs visual'
+    'glass glass'
+    'summary summary';
+    
+    padding: var(--gap-l);
+    padding-top: calc(var(--gap-l) / 1.2);
+
+    color: var(--text-white-color);
+    border-radius: var(--gap-s);
+    background-color: var(--accent-color);
+
+    & .calculator-section__inputs {
+        grid-area: inputs;
+
+        & .parameters {
+
+            & .parameter-field {
+                flex: 1 1 31%;
+
+                & input,
+                select {
+                    width: 90%;
+                    padding: var(--gap-xs);
+                    outline: 2px solid var(--secondary-color);
+                    border: none;
+                    border-radius: var(--gap-xxs);
+                    text-align: right;
+                    color: var(--text-white-color);
+                    background-color: var(--secondary-color);
+                }
+
+                & input:not(:placeholder-shown) {
+                    text-align: left;
+                }
+
+                & input:not(:placeholder-shown):valid {
+                    outline-color: var(--success-color);
+                }
+
+                & input:not(:placeholder-shown):invalid {
+                    outline-color: var(--error-color);
+                }
+
+                & select {
+                    text-align: center;
+                    
+                    & option {
+                        background-color: var(--secondary-color);
+                    }
+                }
+
+                & .label-field {
+                    display: block;
+                    margin-bottom: var(--gap-xxs);
+                }
+            }
+        }
+    }
+
+    & .calculator-section__visualization {
+        grid-area: visual;
+        width: min(50%, 15em);
+    }
+
+    & .calculator-section__glass-selection {
+        grid-area: glass;
+        display: none;
+        flex-direction: column;
+        place-items: center;
+        width: 100%;
+
+        & .aquarium-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            grid-template-rows: repeat(3, 1fr);
+            place-items: center;
+            gap: var(--gap-xxs);
+    
+            width: 40%;
+            aspect-ratio: 4 / 3;
+
+            & .wall {
+                position: relative;
+                width: 100%;
+                height: 100%;
+
+                & input {
+                    width: 100%;
+                    height: 100%;
+                    cursor: pointer;
+                    appearance: none;
+                }
+
+                & input::before,
+                input:checked::after {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+    
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+    
+                    color: var(--text-white-color);
+                    font-size: var(--breakout-body-font-size);
+                }
+
+                & input::before {
+                    content: 'Float';
+                    background-color: var(--secondary-color);
+                }
+    
+                & input:checked::after {
+                    content: 'OptiWhite';
+                    background-color: var(--optiwhite-color);
+                }
+
+                & input#rear-wall::before, input#rear-wall:checked::after {
+                    border-radius: var(--gap-xs) var(--gap-xs) 0 0 ;
+                }
+    
+                & input#left-wall::before, input#left-wall:checked::after {
+                    border-radius: var(--gap-xs) 0 0 var(--gap-xs);
+                }
+    
+                & input#right-wall::before, input#right-wall:checked::after {
+                    border-radius: 0 var(--gap-xs) var(--gap-xs) 0;
+                }
+    
+                & input#front-wall::before, input#front-wall:checked::after {
+                    border-radius: 0 0  var(--gap-xs) var(--gap-xs);
+                }
+            }
+        }
+    }
+
+    & .calculator-section__summary {
+        grid-area: summary;
+
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: var(--gap-xs);
+        grid-template-areas: 
+        'heading button'
+        'price button'
+        'price info';
+
+        & .summary-heading {
+            grid-area: heading;
+        }
+
+        & .summary-price {
+            grid-area: price;
+            align-self: center;
+
+            margin-bottom: 0;
+            text-transform: uppercase;
+        }
+
+        & .summary-button {
+            grid-area: button;
+        }
+
+        & .summary-info {
+            grid-area: info;
+            font-weight: var(--regular-font-weight);
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+
+    .calculator-section {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, auto);
+        grid-template-areas: 
+        'inputs '
+        'glass'
+        'visual'
+        'summary';
+
+        & .calculator-section__glass-selection .aquarium-grid {
+            width: 80% !important;
+        }
+
+        & .calculator-section__visualization {
+            width: min(60%, 25em);
+        }
+    }
+}
+
+@media (max-width: 500px) {
+    .calculator-section {
+        & .calculator-section__glass-selection .aquarium-grid .wall { 
+            & input::before,
+            input:checked::after {
+                font-size: var(--breakout-font-size);
+            }
+        }
+
+        & .calculator-section__summary {
+            grid-template-columns: 2fr auto;
+            grid-template-rows: repeat(4, 1fr);
+            grid-template-areas: 
+            'heading price'
+            'button button'
+            'info info';
+
+            & .summary-heading {
+                align-self: center;
+            }
+
+            & .summary-price {
+                align-self: center;
+                justify-self: end;
+                font-size: var(--breakout-body-font-size);
+                font-weight: var(--medium-font-weight);
+            }
+        }
+    }
+}
+
+
+/*
+@media (max-width: 1024px) {
+
+.calculator-section {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, auto);
+    grid-template-areas: 
+    'parameters '
+    'glass'
+    'visual'
+    'summary';
+}
+
+.glass-select-section .aquarium-grid {
+    width: 80% !important;
+}
+
+}
+
+
+.parameter-set-section {
+    grid-area: parameters;
+    display: flex;
+    flex-direction: column;
+    justify-content: stretch;
+    height: 100%;
+}
+
+    .parameter-set-section .section-header {
+        font-size: clamp(20px, 5vw + 0.5rem, 36px);
+        font-weight: var(--bold-font-weight);
+        color: var(--text-white-color);
+    }
+
+    .parameter-set-section .parameters {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        place-items: center;
+        gap: var(--gap-s);
+        grid-template-areas: 
+        'parameters  visual'
+        'glass glass';
+    }
+
+        .parameter-set-section .parameters .input-field{
+            display: flex;
+            flex-direction: column;
+            place-items: center;
+        }
+
+            .parameter-set-section .parameters .input-field input,
+            .parameter-set-section .parameters .input-field select {
+                width: 8em;
+                padding: var(--gap-xs);
+                outline: 1.5px solid var(--secondary-color);
+                border: none;
+                border-radius: var(--gap-xxs);
+                color: var(--text-less-color);
+                background-color: var(--secondary-color);
+                text-align: right;
+            }
+
+            .parameter-set-section .parameters .input-field input:not(:placeholder-shown) {
+                text-align: left;
+            }
+
+            .parameter-set-section .parameters .input-field input:not(:placeholder-shown):valid {
+                outline-color: var(--success-color);
+            }
+
+            .parameter-set-section .parameters .input-field input:not(:placeholder-shown):invalid {
+                outline-color: var(--error-color);
+            }
+
+            .parameter-set-section .parameters .input-field select {
+                width: 8.6em;
+                text-align: center;
+            }
+
+            .parameter-set-section .parameters .input-field .label-field {
+                display: block;
+            }
+
+.visualization-section {
+    grid-area: visual;
+    width: min(40%, 15em);
+}
+
+.glass-select-section {
+    grid-area: glass;
+    display: none;
+    flex-direction: column;
+    place-items: center;
+
+    width: 100%;
+}
+
+    .glass-select-section .aquarium-grid {
+        display: grid;
+        grid-template-columns: 1fr 2fr 1fr;
+        grid-template-rows: repeat(3, 1fr);
+        place-items: center;
+        gap: var(--gap-xxs);
+
+        width: 40%;
+        aspect-ratio: 4 / 3;
+    }
+
+        .glass-select-section .aquarium-grid .wall {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glass-select-section .aquarium-grid .wall input {
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            appearance: none;
+        }
+
+            .glass-select-section .aquarium-grid .wall input::before,
+            .glass-select-section .aquarium-grid .wall input:checked::after {
+                position: absolute;
+                width: 100%;
+                height: 100%;
+
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                color: var(--text-light-color);
+                font-size: clamp(12px, 2.5vw + 0.2rem , 20px);
+            }
+
+            .glass-select-section .aquarium-grid .wall input::before {
+                content: 'Float';
+                background-color: var(--secondary-color);
+            }
+
+            .glass-select-section .aquarium-grid .wall input:checked::after {
+                content: 'OptiWhite';
+                color: var(--text-white-color);
+                background-color: var(--accent-color);
+            }
+
+                input#rear-wall::before, input#rear-wall:checked::after {
+                    border-radius: var(--gap-xs) var(--gap-xs) 0 0 ;
+                }
+
+                input#left-wall::before, input#left-wall:checked::after {
+                    border-radius: var(--gap-xs) 0 0 var(--gap-xs);
+                }
+
+                input#right-wall::before, input#right-wall:checked::after {
+                    border-radius: 0 var(--gap-xs) var(--gap-xs) 0;
+                }
+
+                input#front-wall::before, input#front-wall:checked::after {
+                    border-radius: 0 0  var(--gap-xs) var(--gap-xs);
+                }
+
+
+.calculator-section .label-field {
+    font-size: clamp(12px, 5vw + 0.3rem, 18px);
+}
+
+.summary-section {
+    grid-area: summary;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.5fr;
+    grid-template-rows: auto auto;
+    gap: var(--gap-xs);
+    grid-template-areas: 
+    'heading button info'
+    'price button info';
+
+    width: calc(100% - 2 * var(--gap-s));
+    padding: var(--gap-s);
+    border-radius: var(--gap-xs);
+    color: var(--text-white-color);
+    background-color: var(--secondary-color__50per);
+}
+
+    .summary-section .summary-text {
+        grid-area: heading;
+    }
+
+    .summary-section .summary-value {
+        grid-area: price;
+        font-weight: var(--bold-font-weight);
+    }
+
+    .summary-section .submit-btn{
+        grid-area: button;
+
+        justify-self: end;
+        width: max-content;
+        padding: var(--gap-m);
+        border-radius: var(--gap-s);
+        border: none;
+        cursor: pointer;
+        font-weight: var(--bold-font-weight);
+        color: var(--text-white-color);
+        background-color: var(--accent-color);
+    }
+
+    .summary-section .info{
+        grid-area: info;
+        font-size: 10px;
+        display: inline-block;
+        text-wrap: wrap;
+    }
+
+    */

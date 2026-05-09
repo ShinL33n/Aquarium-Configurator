@@ -1,0 +1,434 @@
+.offers-listing {
+    columns: 500px;
+}
+.offers-listing-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    column-gap: var(--gap-s);
+    /* align-items: start; */
+    width: 100%;
+
+    & .offer-card {    
+        flex-wrap: wrap;
+        margin-bottom: var(--gap-s);
+
+        & .offer-card__img {
+            flex: 1 1 100%;
+            justify-content: flex-start;
+            aspect-ratio: 2/1;
+        }
+    }
+}
+#offers-listing-label {
+    clear: both;
+    margin-bottom: var(--gap-xs);
+    margin-top: var(--gap-xl);
+}
+
+.offer-card {
+    flex-wrap: nowrap;
+    padding: var(--gap-m);
+    margin-bottom: var(--gap-m);
+    min-width: 285px;
+
+    color: var(--text-white-color);
+    border-radius: var(--gap-s);
+    background-color: var(--primary-color);
+
+    & .offer-card__img {
+        flex: 1 1 30%;
+        border-radius: var(--gap-s);
+        background-position: 50%;   
+        background-size: 100%;
+
+        & img {
+            width: 100%;
+            border-radius: var(--gap-s);
+        }
+    }
+
+    & .offer-card__content {
+        flex: 1 0 50%;
+            
+        text-wrap: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        & .offer-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        & .offer-meta-info p {
+            margin-bottom: var(--gap-m);
+        }
+        
+        & .offer-description {
+            line-height: 1em;
+            text-wrap: wrap;
+            color: var(--text-white-color__75);
+            margin-bottom: var(--gap-xs);
+        }
+
+        /* & .offer-dimensions {
+           
+            & .dimension {
+                line-height: 0.5em;   
+
+                &.glass-thickness {
+                    margin-top: var(--gap-xs);
+                    color: var(--text-white-color__75);
+
+                    & .dimension__text {
+                        width: 7.2em;
+                    }
+
+                    & .dimension__value::after {
+                        content: 'mm';
+                    }
+                }
+
+                & .dimension__icon {
+                    position: relative;
+                    top: 0.22em;
+                    width: 1em;
+                    height: 1.2em;
+
+                    color: var(--text-light-color);
+                }
+
+                & .dimension__text {
+                    display: inline-block;
+                    width: 5.5em;
+                }
+
+                & .dimension__value {
+
+                    &::after { 
+                        content: 'cm';
+                        font-size: 0.86em;
+                    }
+                }
+            }
+        }    */
+    }
+
+    & .offer-card__details {
+        flex: 1 1 20%;
+
+        /* & .details__icon {
+            box-sizing: content-box;
+            padding: var(--gap-s);
+            width: 2em;
+            line-height: 2em;
+            border-radius: 50%;
+            font-weight: var(--bold-font-weight);
+        } */
+
+        & .details__non-standard-tank-info {
+            color: var(--text-white-color__75);
+
+            & .tank-shape-warning {
+                position: relative;
+
+                & p::before {
+                    content: '🛇';
+                    position: absolute;
+                    top: 45%;
+                    left: 50%;
+                    transform: translateX(-50%) translateY(-50%);
+                    opacity: .35;
+                    font-size: 50px;
+                    color: var(--secondary-color);
+                }
+            }
+
+            & .tank-shape-info {
+
+                & p::before {
+                    content: '⿻';
+                    position: relative;
+                    left: 0.55em;
+                    bottom: -0.2em;
+                    opacity: .5;
+                    font-size: 24px;
+                    color: var(--secondary-color);
+                }
+            }
+        }
+    }
+}
+
+.offer-dimensions {
+           
+    & .dimension {
+        line-height: 0.5em; 
+
+        &.glass-thickness {
+            margin-top: var(--gap-xs);
+            margin-bottom: var(--gap-xxs);
+            color: var(--text-white-color__75);
+
+            & .dimension__text {
+                width: 6.8em;
+            }
+
+            & .dimension__value::after {
+                content: 'mm';
+            }
+        }
+
+        & .dimension__icon {
+            position: relative;
+            top: 0.22em;
+            width: 1em;
+            height: 1.2em;
+        }
+
+        & .dimension__text {
+            display: inline-block;
+            width: 5.5em;
+        }
+
+        & .dimension__value {
+
+            &::after { 
+                content: 'cm';
+                font-size: 0.86em;
+            }
+        }
+    }
+}  
+
+.details__icon {
+    box-sizing: content-box;
+    padding: var(--gap-s);
+    width: 2em;
+    line-height: 2em;
+    border-radius: 50%;
+    font-weight: var(--bold-font-weight);
+}
+
+@media (max-width: 450px){
+    .offer-card {    
+        flex-wrap: wrap;
+
+        & .offer-card__img {
+            flex: 1 1 100%;
+        }
+    }
+}
+
+/* .offers-listing {
+    grid-column: breakout;
+    position: relative;
+    columns: 500px;
+} */
+
+/* .post-card {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    align-items: stretch;
+    gap: var(--gap-s);
+
+    padding: var(--gap-m);
+    margin-bottom: var(--gap-m);
+
+    color: var(--text-white-color);
+    border-radius: var(--gap-s);
+    background-color: var(--primary-color);
+
+    
+    z-index: -1;
+} */
+
+/* .post-card .card-img{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    width: 40%;
+}
+
+    .post-card .card-img img{
+        width: 100%;
+        border-radius: var(--gap-s);
+    }
+*/
+
+/*.post-card .card-main-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    height: inherit;
+    width: 40%;
+
+    text-wrap: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+} */
+
+/*  .post-card .card-main-content .offer-title {
+        font-size: 28px;
+        font-weight: var(--bold-font-weight);
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+    } */
+
+/*    .post-card .card-main-content .meta-info {
+        font-size: 12px;
+        font-weight: var(--light-font-weight);
+
+        margin-top: calc(var(--gap-s) / -1);
+        line-height: 1em;
+
+        overflow: hidden;
+        text-overflow: ellipsis;
+    } */
+
+/*  .post-card .card-main-content .offer-content {
+        font-size: 16px;
+        font-weight: var(--medium-font-weight);
+
+        line-height: 1.1em;
+        height: 2.2em;
+        text-wrap: wrap;
+
+        color: var(--text-light-color);
+        overflow: hidden;
+        text-overflow: ellipsis;
+    } */
+
+/*  .post-card .card-main-content .tank-dimensions {
+        font-size: 15px;
+        font-weight: var(--regular-font-weight);
+    }
+    
+    .post-card .card-main-content .list-row {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+        .post-card .card-main-content .list-row .list-icon {
+            position: relative;
+            top: 0.22em;
+        }
+
+            .post-card .card-main-content .list-row .list-icon .list-icon-svg {
+                width: 1em;
+                height: 1.2em;
+
+                color: var(--text-light-color);
+            }
+
+        .post-card .card-main-content .tank-dimensions .list-row .list-text {
+            display: inline-block;
+            width: 5.5em;
+        }
+
+        .post-card .card-main-content .tank-glass-thickness .list-row .list-text {
+            display: inline-block;
+            width: 7.2em;
+        }
+
+        .post-card .card-main-content .tank-dimensions .list-value::after { 
+            content: 'cm';
+            font-size: 0.86em;
+        }
+
+        .post-card .card-main-content .tank-glass-thickness .list-value::after {
+            content: 'mm';
+            font-size: 0.86em;
+        }
+
+
+    .post-card .card-main-content .tank-glass-thickness {
+        color: var(--text-light-color);
+        font-size: 15px;
+        font-weight: var(--regular-font-weight);
+    }
+
+.post-card .card-info-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+
+    height: inherit;
+    width: 20%;
+}
+
+    .post-card .card-info-content .capacity-icon {
+        font-size: 24px;
+        font-weight: var(--bold-font-weight);
+    }
+
+        .post-card .card-info-content .capacity-icon .circle {
+            display: flex;            
+            box-sizing: content-box;
+            justify-content: center; 
+            width: 2em;
+            line-height: 2em;
+            border-radius: 50%;
+            padding: var(--gap-s);
+            background-color: var(--secondary-color);
+        }
+
+    .post-card .card-info-content .non-standard-tank-info {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+    
+
+        .post-card .card-info-content .non-standard-tank-info .tank-shape-warning {
+            position: relative;
+
+            text-align: right;
+            font-size: 14px;
+            font-weight: var(--regular-font-weight);
+            color: var(--text-light-color);
+        }
+
+            .post-card .card-info-content .non-standard-tank-info .tank-shape-warning::before {
+                content: '🛇';
+                position: absolute;
+                top: -0.4em;
+                left: 0.4em;
+
+                font-size: 50px;
+                color: var(--secondary-color);
+
+                z-index: -2;
+            }
+
+        .post-card .card-info-content .non-standard-tank-info .tank-shape-info {
+            position: relative;
+            overflow: visible;
+            
+            
+            align-self: flex-end;
+
+            text-wrap: nowrap;
+            text-align: right;
+            font-size: 12px;
+            font-weight: var(--regular-font-weight);
+            color: var(--text-light-color);
+        }
+
+            .post-card .card-info-content .non-standard-tank-info .tank-shape-info:has(:first-child)::before {
+                content: '⿻';
+                position: absolute;
+                top: 0.25em;
+                left: -0.4em;
+                
+                font-size: 24px;
+                color: var(--secondary-color);
+                
+                z-index: -2;
+            } */
